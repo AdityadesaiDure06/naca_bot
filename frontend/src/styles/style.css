@@ -1,0 +1,567 @@
+/* General Reset */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden; /* Prevent body scroll when chat window is active */
+}
+
+/* Root container for the narrative interface */
+.narrative-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 600px;
+  height: 90vh;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Conversation history area */
+.conversation-history {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background-color: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+
+/* Individual message bubbles */
+.message {
+  user-select: text;
+  padding: 12px 16px;
+  border-radius: 16px;
+  max-width: 75%;
+  word-wrap: break-word;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Styling for user messages */
+.user-message {
+  align-self: flex-end;
+  background-color: #356eb5;
+  color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for bot messages */
+.bot-message {
+  align-self: flex-start;
+  background-color: #f0f0f0;
+  color: #000;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.bot-message strong {
+  color: #000000; /* Highlighted text color */
+  font-weight: bold;
+}
+
+.bot-message p {
+  margin: 8px 0; /* Spacing between paragraphs */
+  line-height: 1.6; /* Better readability  white-space: pre-wrap;*/ 
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Read More/Show Less */
+.read-more-link {
+    color: #0078d4;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.read-more-link:hover {
+    color: #005a9e;
+}
+
+.read-more-link:focus {
+  outline: none;
+}	
+	
+/* Input area container */
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  gap: 10px;
+  background-color: #f0f2f5;
+  border-top: 1px solid #e0e0e0;
+}
+.attachment-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: #0078d7;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.attachment-button:hover {
+  color: #005bb5;
+  transform: scale(1.2);
+}
+
+
+/* Input box */
+.input-box {
+  flex-grow: 1;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  transition: border-color 0.3s;
+  margin-right: 3px;
+  width: 290px;
+}
+
+.input-box:focus {
+  border-color: #0078d7;
+}
+
+/* Submit button */
+.submit-button {
+  padding: 10px 16px;
+  font-size: 16px;
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+  background-color: #005bb5;
+}
+
+/* Default active style (grey) */
+/* Web search button */
+.web-search-button {
+  width: 40px;               /* Same size as microphone button */
+  height: 40px;              /* Same size as microphone button */
+  background-color: #d3d3d3; /* Default light gray */
+  color: #555;               /* Dark gray icon */
+  border: none;              /* Remove border */
+  border-radius: 50%;        /* Circular shape */
+  font-size: 24px;           /* Icon size */
+  display: flex;             /* Center the icon */
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s; /* Smooth transitions */
+}
+
+/* Hover effect */
+.web-search-button:hover {
+  background-color: #b0b0b0; /* Slightly darker gray on hover */
+}
+
+/* Active (clicked) state */
+.web-search-button.web-search-active {
+  background-color: #0078d7;  /* Blue background when active */
+  color: white;               /* White icon when active */
+}
+
+/* Microphone button */
+.microphone-button {
+  width: 40px;
+  height: 40px;
+  padding: 10px 16px;
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-right: 3px;
+}
+
+.microphone-button:hover {
+  background-color: #005bb5;
+}
+
+/* Loading spinner styling */
+.loading-spinner {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #0078d7;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+.attachment-options {
+  display: block; /* Initially hidden */
+  position: relative;
+  bottom: 1%; /* Positioned above the input container */
+  left: 1%; /* Align with the paperclip button */
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 5;
+  overflow: hidden;
+  width: 160px;
+}
+
+.attachment-options.visible {
+  display: block; /* Shown when toggled */
+}
+
+.attachment-options .option {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  cursor: pointer;
+  gap: 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+.attachment-options .option:hover {
+  background-color: #f0f2f5;
+}
+
+.attachment-options .option .material-icons {
+  font-size: 20px;
+  vertical-align: middle;
+  color: #0078d7;
+}
+
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Scrollbar styling */
+.conversation-history::-webkit-scrollbar {
+  width: 8px;
+}
+
+.conversation-history::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+.conversation-history::-webkit-scrollbar-track {
+  background-color: #f0f2f5;
+}
+
+.tts-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: 40px;
+  font-size: 16px;
+  color: #007bff;
+  transition: transform 0.2s;
+  align-self: flex-start;
+}
+
+.chart {
+  max-width:80%;
+  height: auto;
+}
+
+.message-actions button, .message-actions .feedback-icon {
+  margin-right: 10px;
+  align-items: center;
+}
+
+.tts-button:hover {
+  transform: scale(1.2);
+  color: #0056b3;
+}
+
+/* Message Actions (Thumbs up, down, and copy) */
+.message-actions {
+  display: flex;
+  justify-content: space-between; /* This ensures the feedback icons and TTS button are spaced out */
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.dropdown.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.suggestion-item {
+  padding: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #333;
+}
+
+.suggestion-item:hover {
+  background-color: #f0f0f0;
+  color: #000;
+}
+
+.suggestion-item.highlight {
+  background-color: #e0e0e0; /* Highlighted color */
+  font-weight: bold; /* Optional for emphasis */
+}
+
+
+/* Dropdown for suggestions */
+.dropdown {
+  position: absolute;
+  top: -100%;
+  left: 5;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for better visibility */
+  max-height: 200px;
+  width: calc(100% - 24px);
+  overflow-y: auto;
+  z-index: 1000;
+  display: none;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+  opacity: 0; /* Hidden state */
+  transform: translateY(10px); /* Slightly move down for animation */
+}
+.suggestions-dropdown {
+  position: relative;
+  bottom: -1%;
+  left: 1%;
+  /* right: 0; */
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  width: 90%;
+  z-index: 1000;
+  display: none;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+  max-height: 150px;
+  overflow-y: auto;
+}
+/* When dropdown is active, display it */
+.suggestions-dropdown.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .message {
+    max-width: 90%;
+  }
+
+  .input-container {
+	position: relative; 
+    gap: 8px;
+  }
+
+  .microphone-button {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .input-box {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .narrative-container {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .conversation-history {
+    padding: 8px;
+  }
+
+  .input-box {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .microphone-button {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+}
+
+.fetching-message {
+  font-size: 14px;
+  color: #666;
+  margin: 10px 0;
+}
+
+.request-in-progress {
+  text-align: center;
+  font-size: 16px;
+  color: #007bff;
+  margin-top: 10px;
+}
+
+.blinking {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.message-actions button {
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.message-actions button:hover {
+  background-color: #f0f0f0;
+}
+
+/* Style for the message actions */
+.message-actions {
+  display: flex;
+  justify-content: flex-start; /* Align items to the start of the container */
+  gap: 10px;
+  align-items: center; /* Center the icons vertically */
+  margin-top: 10px;
+  width: 100%;
+}
+
+
+/* Individual icon styling */
+.feedback-icon {
+  font-size: 20px; /* Size of the icons */
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+  color: #5f6368; /* Default icon color */
+  margin-right: 10px; /* Space between icons */
+}
+
+.message-actions .feedback-icon {
+  margin-right: 10px;
+}
+
+/* Thumbs up icon color */
+.feedback-icon.thumbs-up {
+  color: #4caf50; /* Green color */
+}
+
+/* Thumbs down icon color */
+.feedback-icon.thumbs-down {
+  color: #f44336; /* Red color */
+}
+
+/* Copy icon color */
+.feedback-icon.copy {
+  color: #2196f3; /* Blue color */
+}
+
+/* Hover effect for all icons */
+.feedback-icon:hover {
+  transform: scale(1.2); /* Slight zoom-in effect */
+}
+
+/* Hover effect for thumbs-up */
+.feedback-icon.thumbs-up:hover {
+  color: #388e3c; /* Darker green */
+}
+
+/* Hover effect for thumbs-down */
+.feedback-icon.thumbs-down:hover {
+  color: #d32f2f; /* Darker red */
+}
+
+/* Hover effect for copy */
+.feedback-icon.copy:hover {
+  color: #1976d2; /* Darker blue */
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  position: relative;
+  background-color: white;
+  padding: 20px;
+  max-width: 80%;
+  max-height: 80%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.preview-img {
+  max-width: 100%;
+  max-height: 350px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.close-btn,
+.download-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.download-btn {
+  top: 50px;
+  background: transparent;
+}

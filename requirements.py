@@ -1,0 +1,15 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.5.2
+neo4j==5.25.0
+anthropic==0.39.0
+redis==5.1.1
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.12
+websockets==13.1
+httpx==0.27.2
+tenacity==9.0.0
+python-dotenv==1.0.1
+structlog==24.4.0
+prometheus-fastapi-instrumentator==7.0.0
