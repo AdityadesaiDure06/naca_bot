@@ -834,7 +834,7 @@ RETURN node, m, score
 
             # 🔥 Log full query for debugging
             logger.info("🧾 --- Generated Cypher Query ---")
-            # logger.info(search_query.strip())
+            logger.info(search_query.strip())
             logger.info("🧩 Parameters: " + str(params))
             logger.info("🧾 -------------------------------")
 

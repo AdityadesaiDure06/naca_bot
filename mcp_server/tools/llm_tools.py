@@ -926,6 +926,22 @@ Extract structured intent, CORRECT ALL SPELLING ERRORS, and return as JSON:"""
 
     Your task is to find indicators that DIRECTLY answer this query. Be EXTREMELY strict about relevance.
 
+    2. **UNCERTAIN BETWEEN TOP CANDIDATES (2-5 indicators with similar high scores):**
+   - Multiple indicators are VERY SIMILAR and score ≥ 0.85
+   - You cannot confidently pick just one
+   - Action: **CLARIFY** (let user choose)
+   - Example: 
+     - [2760] "Individuals tested HIV positive" (score=9.84)
+     - [2646] "HTS People who tested HIV positive and received results" (score=9.83)
+   - These are too similar → Ask user to clarify
+
+3. **FUNDAMENTALLY DIFFERENT OPTIONS:**
+   - Multiple indicators with different meanings (confirmed vs suspected, new vs cumulative)
+   - Action: **CLARIFY**
+   - Example:
+     - [100] "Malaria confirmed cases"
+     - [101] "Malaria suspected cases"
+     
     ---
 
     **STRICT MATCHING RULES:**
